@@ -27,7 +27,7 @@ const Navigation = () => {
     }
   };
   const handleDownloadCV = () => {
-    const cvUrl = '/cv.pdf';
+    const cvUrl = '/Alexandre_Repetto_CV.pdf';
     const link = document.createElement('a');
     link.href = cvUrl;
     link.download = 'Alexandre_Repetto_CV.pdf';
@@ -76,14 +76,15 @@ const Navigation = () => {
             >
               Work
             </button>
-            <button 
-              onClick={handleDownloadCV}
-              className="px-4 py-2 border border-foreground rounded-md text-sm hover:bg-foreground hover:text-background transition-colors duration-300 flex items-center gap-2"
+            <Button 
+              onClick={handleDownloadCV} 
+              variant="outline" 
+              className="inline-flex items-center gap-2"
               aria-label="Download CV"
             >
               <Download className="h-4 w-4" />
-              CV
-            </button>
+              Download CV
+            </Button>
           </div>
 
           {/* Mobile Navigation */}

@@ -1,19 +1,22 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Navigation from '../components/Navigation';
 import { Download, ExternalLink, ArrowLeft } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
+const cvFile = '/Alexandre_Repetto_CV.pdf';
 
 const About = () => {
-  const handleDownloadResume = () => {
-    const cvUrl = '/cv.pdf';
-    const link = document.createElement('a');
-    link.href = cvUrl;
-    link.download = 'Alexandre_Repetto_Resume.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+  const [isOpen, setIsOpen] = useState(false);
+const handleDownloadCV = () => {
+  const link = document.createElement('a');
+  link.href = cvFile;
+  link.download = 'Alexandre_Repetto_CV.pdf';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setIsOpen(false);
+};
 
   const handleViewLinkedIn = () => {
     window.open('https://linkedin.com/in/alexandre-repetto', '_blank');
@@ -168,7 +171,7 @@ const About = () => {
           >
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
-                onClick={handleDownloadResume} 
+                onClick={handleDownloadCV} 
                 variant="outline" 
                 className="inline-flex items-center gap-2"
               >
